@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body class="bg-base-200 min-h-screen">
+  <%- include('partials/navbar') %>
+
+  <main class="container mx-auto p-6 space-y-8">
+    <section class="hero bg-base-100 rounded-xl shadow">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl space-y-3">
+          <h1 class="text-4xl font-bold">Climate Solutions Projects</h1>
+          <% if (sector) { %>
+            <p class="text-sm opacity-80">Showing projects for sector: <span class="font-semibold"><%= sector %></span></p>
+            <a href="/solutions/projects" class="btn btn-outline btn-sm mt-2">View All Projects</a>
+          <% } else { %>
+            <p class="text-sm opacity-80">Browse all projects or filter by sector using the navbar.</p>
+          <% } %>
+          <% if (session.user) { %>
+            <div class="mt-4">
+              <a href="/solutions/addProject" class="btn btn-success">Add New Project</a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-base-100 rounded-xl shadow p-4">
+      <% if (!projects || projects.length === 0) { %>
+        <p class="text-center py-8">No projects found.</p>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="table table-zebra">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Sector</th>
+                <th>Summary</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% projects.forEach(p => { %>
+                <tr>
+                  <td class="font-medium"><%= p.title %></td>
+                  <td>
+                    <% if (p.Sector) { %>
+                      <a class="btn btn-xs btn-outline" href="/solutions/projects?sector=<%= encodeURIComponent(p.Sector.sector_name) %>">
+                        <%= p.Sector.sector_name %>
+                      </a>
+                    <% } %>
+                  </td>
+                  <td class="whitespace-pre-wrap"><%= p.summary_short %></td>
+                  <td>
+                    <a class="btn btn-sm btn-primary" href="/solutions/projects/<%= p.id %>">Details</a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# OS/System files
+.DS_Store
+Thumbs.db
+
+# Vercel local files
+.vercel/
+
+# Build cache (if any)
+.cache/
+dist/
+
+# Optional: VSCode settings folder (if you don’t want to upload)
+.vscode/

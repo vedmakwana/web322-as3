@@ -1,0 +1,26 @@
+<nav class="navbar bg-base-200">
+  <div class="container mx-auto flex justify-between items-center p-4">
+    <a href="/" class="btn btn-ghost text-xl">Climate Solutions</a>
+    <div class="flex items-center gap-3">
+      <a href="/about" class="btn btn-ghost">About</a>
+
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-outline">Sector</div>
+        <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-[1] w-56 p-2 shadow">
+          <li><a href="/solutions/projects?sector=Transportation">Transportation</a></li>
+          <li><a href="/solutions/projects?sector=Electricity">Electricity</a></li>
+          <li><a href="/solutions/projects?sector=Buildings">Buildings</a></li>
+          <li class="border-t border-gray-500 mt-2 pt-2"><a href="/solutions/projects">View All</a></li>
+        </ul>
+      </div>
+
+      <% if (!session.user) { %>
+        <a href="/login" class="btn btn-primary btn-sm">Log In</a>
+      <% } else { %>
+        <a href="/logout" class="btn btn-outline btn-sm">
+          Log Out (<%= session.user.userName %>)
+        </a>
+      <% } %>
+    </div>
+  </div>
+</nav>
