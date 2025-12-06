@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | Climate Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body class="bg-base-200 min-h-screen">
+
+  <%- include('partials/navbar') %>
+
+  <main class="container mx-auto p-8 space-y-12">
+
+    <section class="hero bg-base-100 rounded-xl shadow">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl space-y-4">
+          <h1 class="text-5xl font-bold">Climate Solutions</h1>
+          <p class="py-4 text-lg opacity-80">
+            Explore practical, science-backed ideas that help reduce global emissions
+            and protect our planet for future generations.
+          </p>
+
+          <a href="/solutions/projects" class="btn btn-primary btn-wide">
+            View All Projects
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6">
+
+      <div class="card bg-base-100 shadow rounded-xl">
+        <figure>
+          <img src="https://i.ibb.co/zVZfSbC/clean-energy.jpg" alt="Clean Energy" class="h-48 w-full object-cover">
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title">Clean Energy</h2>
+          <p>Discover renewable solutions that reduce emissions and power our future.</p>
+          <a href="/solutions/projects?sector=Electricity" class="btn btn-outline mt-3">
+            Explore
+          </a>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow rounded-xl">
+        <figure>
+          <img src="https://i.ibb.co/CVZdrL0/transport.jpg" alt="Transportation" class="h-48 w-full object-cover">
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title">Transportation</h2>
+          <p>Learn how electric vehicles and new systems cut transportation emissions.</p>
+          <a href="/solutions/projects?sector=Transportation" class="btn btn-outline mt-3">
+            Explore
+          </a>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow rounded-xl">
+        <figure>
+          <img src="https://i.ibb.co/d4KwLxt/nature.jpg" alt="Nature Solutions" class="h-48 w-full object-cover">
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title">Nature-Based Solutions</h2>
+          <p>Forests and soils absorb carbon and restore ecosystems naturally.</p>
+          <a href="/solutions/projects?sector=Land Sinks" class="btn btn-outline mt-3">
+            Explore
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

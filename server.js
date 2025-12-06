@@ -36,6 +36,8 @@ app.use(express.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+
+
 app.use(
   clientSessions({
     cookieName: "session",
@@ -182,20 +184,3 @@ projectService.initialize()
       console.log("Unable to start server:", err);
   });
 
-
-// initialize()
-//   .then(() => {
-//         sequelize.sync({ force: true })
-//         .then(() => {
-//             console.log("Database synced");
-//             app.listen(PORT, () => console.log(`Server running`));
-//         })
-//         .catch(err => console.error("Unable to sync:", err));
-
-//     app.listen(PORT, () => {
-//       console.log(`Server is running at http://localhost:${PORT}`);
-//     });
-//   })
-//   .catch(err => {
-//     console.log(`Unable to start server: ${err}`);
-//   });
